@@ -9,7 +9,7 @@ void build(vector<int> &p) {
     for(int i=n; i<2*n; i++) t[i] = p[i-n];
     for(int i=n-1; i>0; i--) t[i] = t[i<<1] + t[i<<1|1];
 }
-void query(int l, int r) {
+int query(int l, int r) {
     int ans = 0;
     for(l += n, r += n; l < r; l >>= 1, r >>= 1) {
         if(l&1) ans += t[l++];
